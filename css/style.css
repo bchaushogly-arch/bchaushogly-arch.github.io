@@ -1,0 +1,133 @@
+:root {
+  color-scheme: light dark;
+  --tint-top: rgba(255, 255, 255, 0.06);
+  --tint-bottom: rgba(179, 179, 179, 0.06);
+  --rim-top: rgba(255, 255, 255, 0.55);
+  --rim-hairline: rgba(255, 255, 255, 0.12);
+  --rim-bottom: rgba(255, 255, 255, 0.06);
+  --border: rgba(30, 33, 45, 0.12);
+  --shadow: 0 10px 30px rgba(30, 33, 45, 0.1);
+  --bg: #e8eaef;
+  --fg: #2b2f3a;
+  --muted: #4d5263;
+  --violet: rgba(139, 92, 246, 0.2);
+  --pink: rgba(236, 72, 153, 0.16);
+  --cyan: rgba(6, 182, 212, 0.14);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --rim-top: rgba(255, 255, 255, 0.5);
+    --rim-hairline: rgba(255, 255, 255, 0.1);
+    --border: rgba(255, 255, 255, 0.08);
+    --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    --bg: #0a0a0c;
+    --fg: #ededf0;
+    --muted: #b4b6c0;
+    --violet: rgba(139, 92, 246, 0.26);
+    --pink: rgba(236, 72, 153, 0.2);
+    --cyan: rgba(6, 182, 212, 0.18);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  min-height: 100vh;
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* Цветные пятна за стеклом: без них карточки выглядят серыми */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(40rem 32rem at 30% 20%, var(--violet), transparent 60%),
+    radial-gradient(34rem 30rem at 75% 45%, var(--pink), transparent 62%),
+    radial-gradient(38rem 34rem at 35% 85%, var(--cyan), transparent 62%);
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 48px 16px 24px;
+  display: grid;
+  gap: 20px;
+}
+
+.glass {
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: linear-gradient(180deg, var(--tint-top), var(--tint-bottom));
+  box-shadow:
+    var(--shadow),
+    inset 0 1px 0 var(--rim-top),
+    inset 0 0 0 1px var(--rim-hairline),
+    inset 0 -1px 0 var(--rim-bottom);
+  backdrop-filter: blur(3px) saturate(125%);
+  -webkit-backdrop-filter: blur(3px) saturate(125%);
+}
+
+.card {
+  padding: 24px 28px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 2rem;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+h2 {
+  font-size: 1.25rem;
+  margin-bottom: 4px;
+}
+
+h3 {
+  font-size: 1.05rem;
+  margin-top: 16px;
+}
+
+p {
+  color: var(--muted);
+}
+
+article a {
+  color: inherit;
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 600;
+}
+
+footer {
+  padding: 0 16px 32px;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
